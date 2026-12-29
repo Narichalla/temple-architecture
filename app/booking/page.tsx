@@ -3,7 +3,7 @@
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const slots = [
   "10:00 AM",
@@ -22,7 +22,11 @@ export default function BookingPage() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
 
-  const today = new Date().toLocaleDateString("en-CA");
+  const [today, setToday] = useState("");
+
+useEffect(() => {
+  setToday(new Date().toLocaleDateString("en-CA"));
+}, []);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
